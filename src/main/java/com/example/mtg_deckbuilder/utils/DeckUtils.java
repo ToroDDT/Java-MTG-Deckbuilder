@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 public class DeckUtils {
     public static boolean matchesSearchQuery(Deck deck, String searchQuery) {
@@ -50,4 +51,10 @@ static public List<List<String>> getColorIdentityOfDecks(List<Deck> decks) {
 
     return colorIdentityList;
 }
+
+    public static Map<java.util.UUID, List<String>> getColorIdentityByDeck(List<Deck> decks) {
+        return decks.stream().collect(java.util.stream.Collectors.toUnmodifiableMap(
+                Deck::id,
+                deck -> getColorIdentityOfDecks(List.of(deck)).getFirst()));
+    }
 }

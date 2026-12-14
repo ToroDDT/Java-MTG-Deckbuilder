@@ -71,7 +71,7 @@ class PersonalLibraryControllerTest {
         mockMvc.perform(get("/personal-library").with(authenticationToken()))
                 .andExpect(status().isOk())
                 .andExpect(view().name("library/main"))
-                .andExpect(model().attributeExists("personalLibrary"))
+                .andExpect(model().attributeExists("sortOptions"))
                 .andExpect(model().attributeExists("ownedCard"))
                 .andExpect(model().attributeExists("filters"))
                 .andExpect(model().attributeExists("libraryView"))

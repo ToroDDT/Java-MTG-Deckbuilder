@@ -2,7 +2,7 @@ package com.example.mtg_deckbuilder.service.impl;
 
 import com.example.mtg_deckbuilder.dto.card.Card;
 import com.example.mtg_deckbuilder.model.LibraryFilters;
-import com.example.mtg_deckbuilder.repository.impl.CardRepositoryImpl;
+import com.example.mtg_deckbuilder.repository.api.CardRepository;
 import com.example.mtg_deckbuilder.service.api.CardService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
@@ -14,10 +14,10 @@ import java.util.Optional;
 @Service
 public class CardServiceImpl implements CardService {
 
-  private final CardRepositoryImpl scryfallRepository;
+  private final CardRepository scryfallRepository;
 
   @Autowired
-  public CardServiceImpl(CardRepositoryImpl scryfallRepository) {
+  public CardServiceImpl(CardRepository scryfallRepository) {
     this.scryfallRepository = scryfallRepository;
   }
 

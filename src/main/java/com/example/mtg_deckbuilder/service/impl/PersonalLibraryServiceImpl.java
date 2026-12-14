@@ -4,7 +4,6 @@ import com.example.mtg_deckbuilder.cache.PersonalLibraryCache;
 import com.example.mtg_deckbuilder.dto.card.Card;
 import com.example.mtg_deckbuilder.exceptions.CardDoesNotExistException;
 import com.example.mtg_deckbuilder.model.*;
-import com.example.mtg_deckbuilder.repository.impl.PersonalLibraryRepositoryImpl;
 import com.example.mtg_deckbuilder.repository.api.PersonalLibraryRepository;
 import com.example.mtg_deckbuilder.security.CustomUserDetails;
 import com.example.mtg_deckbuilder.service.api.CardService;
@@ -30,7 +29,7 @@ public class PersonalLibraryServiceImpl implements PersonalLibraryService {
   private final DeckService deckService;
   private final ApplicationEventPublisher publisher;
 
-  public PersonalLibraryServiceImpl(PersonalLibraryRepositoryImpl personalLibraryRepository, PersonalLibraryCache personalLibraryCache,
+  public PersonalLibraryServiceImpl(PersonalLibraryRepository personalLibraryRepository, PersonalLibraryCache personalLibraryCache,
                                     CardService cardServiceImpl, DeckService deckService, ApplicationEventPublisher publisher) {
     this.personalLibraryRepository = personalLibraryRepository;
       this.personalLibraryCache = personalLibraryCache;

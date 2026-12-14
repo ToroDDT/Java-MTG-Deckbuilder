@@ -17,8 +17,8 @@ import com.example.mtg_deckbuilder.views.api.BuilderDeckSection;
 import com.example.mtg_deckbuilder.views.api.BuilderMainView;
 import com.example.mtg_deckbuilder.views.api.BuilderOwnedLibraryView;
 import com.example.mtg_deckbuilder.views.api.BuilderViewModel;
-import com.example.mtg_deckbuilder.views.impl.BuilderCardQueryViewImpl;
 import com.example.mtg_deckbuilder.views.impl.BuilderDeckLayoutViewImpl;
+import com.example.mtg_deckbuilder.views.impl.BuilderCardQueryViewImpl;
 import com.example.mtg_deckbuilder.views.impl.BuilderMainViewImpl;
 import com.example.mtg_deckbuilder.views.impl.BuilderOwnedLibraryViewImpl;
 import com.example.mtg_deckbuilder.views.impl.BuilderViewModelImpl;
@@ -102,7 +102,7 @@ public class BuilderServiceImpl implements BuilderService {
 
     @Override
     public List<String> getRandomizedCards(UUID deckId) {
-        var cards = builderRepository.getAllCardsFromDeck(deckId);
+        var cards = new ArrayList<>(builderRepository.getAllCardsFromDeck(deckId));
         Collections.shuffle(cards);
         // <img src> must be a plain https URL, not raw image_uris JSON (browser treats "{" as relative path).
         return cards.stream()

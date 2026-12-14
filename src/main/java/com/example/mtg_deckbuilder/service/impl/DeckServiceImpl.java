@@ -23,7 +23,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.*;
-import java.util.stream.IntStream;
 
 @Service
 public class DeckServiceImpl implements DeckService {
@@ -124,13 +123,13 @@ public class DeckServiceImpl implements DeckService {
                 .filter(deck -> DeckUtils.matchesFolder(deck, deckSearchCriteria.getFolder()))
                 .toList();
 
-        var colorIdentityForEachDeck = DeckUtils.getColorIdentityOfDecks(decks);
+        var colorIdentityByDeck = DeckUtils.getColorIdentityByDeck(decks);
 
-        List<DeckListItemView> items = IntStream.range(0, decks.size())
-                .mapToObj(i -> (DeckListItemView) new DeckListItemViewImpl(
-                        decks.get(i),
-                        colorIdentityForEachDeck.get(i),
-                        deckPrices.getOrDefault(decks.get(i).id(), 0.0)))
+        List<DeckListItemView> items = decks.stream()
+                .map(deck -> (DeckListItemView) new DeckListItemViewImpl(
+                        deck,
+                        colorIdentityByDeck.get(deck.id()),
+                        deckPrices.getOrDefault(deck.id(), 0.0)))
                 .toList();
 
         Comparator<DeckListItemView> comparator = switch (deckSearchCriteria.getSortBy()) {

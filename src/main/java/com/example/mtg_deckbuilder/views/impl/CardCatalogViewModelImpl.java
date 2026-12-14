@@ -1,7 +1,6 @@
 package com.example.mtg_deckbuilder.views.impl;
 
 import com.example.mtg_deckbuilder.dto.card.Card;
-import com.example.mtg_deckbuilder.model.SortOptions;
 import com.example.mtg_deckbuilder.views.api.CardCatalogViewModel;
 import lombok.Builder;
 import lombok.Getter;
@@ -18,5 +17,4 @@ public class CardCatalogViewModelImpl implements CardCatalogViewModel {
     private final Double totalValue;
     private final Integer totalCards;
     private final Double avgPrice;
-    private final SortOptions[] sortOptions = SortOptions.values();
 }

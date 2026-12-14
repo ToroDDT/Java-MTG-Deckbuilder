@@ -127,13 +127,10 @@ public record BuilderViewModelImpl(
         if (userCombos == null || userCombos.getCardCombinations() == null || deckName == null || deckName.isBlank()) {
             return List.of();
         }
-        List<String> locations = userCombos.getLocations() == null ? List.of() : userCombos.getLocations();
         List<List<String>> deckOnly = new ArrayList<>();
-        var combinations = userCombos.getCardCombinations();
-        for (int i = 0; i < combinations.size(); i++) {
-            String location = i < locations.size() ? locations.get(i) : userCombos.getLocation();
-            if (deckName.equals(location)) {
-                deckOnly.add(combinations.get(i));
+        for (var combo : userCombos.entries()) {
+            if (deckName.equals(combo.location())) {
+                deckOnly.add(combo.cardNames());
             }
         }
         return deckOnly;

@@ -4,12 +4,11 @@ import com.example.mtg_deckbuilder.advice.Sanitize;
 import com.example.mtg_deckbuilder.exceptions.CardScanFailedException;
 import com.example.mtg_deckbuilder.model.OwnedCard;
 import com.example.mtg_deckbuilder.model.LibraryFilters;
+import com.example.mtg_deckbuilder.model.SortOptions;
 import com.example.mtg_deckbuilder.security.CustomUserDetails;
 import com.example.mtg_deckbuilder.service.api.CardScannerClient;
 import com.example.mtg_deckbuilder.service.api.DeckService;
-import com.example.mtg_deckbuilder.service.impl.PersonalLibraryServiceImpl;
 import com.example.mtg_deckbuilder.service.api.PersonalLibraryService;
-import com.example.mtg_deckbuilder.views.impl.CardBrowserViewModelImpl;
 import com.example.mtg_deckbuilder.views.impl.CardTagsViewModelImpl;
 import com.example.mtg_deckbuilder.views.api.LibraryViewModel;
 import com.example.mtg_deckbuilder.views.api.PersonalLibraryStats;
@@ -34,7 +33,7 @@ public class PersonalLibraryController {
     private final DeckService deckService;
     private final CardScannerClient cardScannerClient;
 
-    PersonalLibraryController(PersonalLibraryServiceImpl personalLibraryService,
+    PersonalLibraryController(PersonalLibraryService personalLibraryService,
                               DeckService deckService,
                               CardScannerClient cardScannerClient) {
         this.personalLibraryService = personalLibraryService;
@@ -46,7 +45,7 @@ public class PersonalLibraryController {
     public String getPersonalLibrary(@AuthenticationPrincipal CustomUserDetails user,
                                      HttpServletResponse response, Model model) {
 
-        model.addAttribute("personalLibrary", new CardBrowserViewModelImpl());
+        model.addAttribute("sortOptions", SortOptions.values());
         model.addAttribute("ownedCard", new OwnedCard());
         model.addAttribute("filters", new LibraryFilters());
         model.addAttribute("libraryView", personalLibraryService.buildPersonalLibraryViewModel(user));

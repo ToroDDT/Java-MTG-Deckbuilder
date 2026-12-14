@@ -5,7 +5,7 @@
   <title>Combo Explorer</title>
 </head>
 <body>
-<aside class="cb-sidebar" th:fragment="combo-explorer(personalLibrary, filters, ownedCard)">
+<aside class="cb-sidebar" th:fragment="combo-explorer(filters, ownedCard)">
   <form th:action="@{/personal-library/combos-list}"
         th:hx-get="@{/personal-library/combos-list}"
         hx-target="#combos-list"
@@ -132,7 +132,7 @@
     <div class="cb-filter-section">
       <label for="sortBy" class="cb-filter-label">Sort By</label>
       <select hx-trigger="change" th:field="*{sortBy}" class="cb-select" id="sortBy">
-        <option th:each="option : ${personalLibrary.sortOptions}"
+        <option th:each="option : ${sortOptions}"
                 th:value="${option}"
                 th:text="${option.getSortType()}">
         </option>

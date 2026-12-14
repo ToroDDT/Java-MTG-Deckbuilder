@@ -4,7 +4,6 @@ import com.example.mtg_deckbuilder.advice.Sanitize;
 import com.example.mtg_deckbuilder.model.LibraryFilters;
 import com.example.mtg_deckbuilder.model.SortOptions;
 import com.example.mtg_deckbuilder.service.api.CardBrowserService;
-import com.example.mtg_deckbuilder.views.impl.CardBrowserViewModelImpl;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,7 +25,7 @@ public class CardBrowserController {
     public String getCardBrowser(HttpServletResponse response, Model model) {
         LibraryFilters filters = defaultFilters();
 
-        model.addAttribute("cardBrowser", new CardBrowserViewModelImpl());
+        model.addAttribute("sortOptions", SortOptions.values());
         model.addAttribute("filters", filters);
         model.addAttribute("catalogView", cardBrowserService.buildViewModel(filters));
 

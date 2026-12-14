@@ -104,7 +104,7 @@
         <div class="cb-filter-section">
           <label for="sortBy" class="cb-filter-label">Sort By</label>
           <select hx-trigger="change" th:field="*{sortBy}" class="cb-select" id="sortBy">
-            <option th:each="option : ${cardBrowser.sortOptions}"
+            <option th:each="option : ${sortOptions}"
                     th:value="${option}"
                     th:selected="${option.name() == 'RECENT'}"
                     th:text="${option.getSortType()}">

@@ -7,11 +7,11 @@ import com.example.mtg_deckbuilder.model.Deck;
 import com.example.mtg_deckbuilder.model.OwnedCard;
 import com.example.mtg_deckbuilder.model.SortOptions;
 import com.example.mtg_deckbuilder.repository.api.ComboRepository;
-import com.example.mtg_deckbuilder.repository.impl.ComboRepositoryImpl;
 import com.example.mtg_deckbuilder.security.CustomUserDetails;
 import com.example.mtg_deckbuilder.service.api.BuilderService;
 import com.example.mtg_deckbuilder.service.api.ComboService;
 import com.example.mtg_deckbuilder.service.api.DeckService;
+import com.example.mtg_deckbuilder.service.api.PersonalLibraryService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,7 +36,7 @@ public class ComboServiceImpl implements ComboService {
     private static final HttpClient client = HttpClient.newHttpClient();
     private static final String BASE_URL = "https://backend.commanderspellbook.com/find-my-combos/";
     private static final ObjectMapper objectMapper = new ObjectMapper();
-    private final PersonalLibraryServiceImpl personalLibraryService;
+    private final PersonalLibraryService personalLibraryService;
     private final ComboRepository comboRespository;
     private static final Set<String> EXCLUDED_CARD_NAMES = Set.of(
             "Moritte of the Frost",
@@ -46,7 +46,7 @@ public class ComboServiceImpl implements ComboService {
     private final BuilderService builderService;
 
     @Autowired
-    public ComboServiceImpl(PersonalLibraryServiceImpl personalLibraryService, ComboRepositoryImpl comboRespository, DeckService deckService, BuilderService builderService) {
+    public ComboServiceImpl(PersonalLibraryService personalLibraryService, ComboRepository comboRespository, DeckService deckService, BuilderService builderService) {
         this.personalLibraryService = personalLibraryService;
         this.comboRespository = comboRespository;
         this.deckService = deckService;
@@ -192,19 +192,13 @@ public void updateCombos(CustomUserDetails user) {
 
         List<FilteredCombo> filteredCombos = new ArrayList<>();
 
-        List<String> descriptions = combos.getDescription() == null ? List.of() : combos.getDescription();
-        List<List<String>> images = combos.getImages() == null ? List.of() : combos.getImages();
-        List<String> locations = combos.getLocations() == null ? List.of() : combos.getLocations();
-        List<String> results = combos.getResults() == null ? List.of() : combos.getResults();
-        List<ComboVariant> variants = combos.getVariants() == null ? List.of() : combos.getVariants();
-
-        for (int i = 0; i < combos.getCardCombinations().size(); i++) {
-            List<String> cardNames = combos.getCardCombinations().get(i);
-            String description = i < descriptions.size() ? descriptions.get(i) : "";
-            List<String> comboImages = i < images.size() ? images.get(i) : List.of();
-            String location = i < locations.size() ? locations.get(i) : combos.getLocation();
-            String result = i < results.size() ? results.get(i) : "";
-            ComboVariant variant = i < variants.size() ? variants.get(i) : null;
+        for (CardCombos.ComboEntry entry : combos.entries()) {
+            List<String> cardNames = entry.cardNames();
+            String description = entry.description();
+            List<String> comboImages = entry.images();
+            String location = entry.location();
+            String result = entry.result();
+            ComboVariant variant = entry.variant();
             List<com.example.mtg_deckbuilder.dto.card.Card> comboCards = comboCards(cardNames, cardsByName);
 
             if (matchesComboFilters(cardNames, description, location, filters, comboCards)) {
@@ -235,18 +229,14 @@ public void updateCombos(CustomUserDetails user) {
             return Optional.empty();
         }
 
-        List<String> descriptions = stored.getDescription() == null ? List.of() : stored.getDescription();
-        List<String> locations = stored.getLocations() == null ? List.of() : stored.getLocations();
-        List<ComboVariant> variants = stored.getVariants();
-
-        for (int i = 0; i < stored.getCardCombinations().size(); i++) {
-            if (i >= variants.size() || variants.get(i) == null) {
+        for (CardCombos.ComboEntry entry : stored.entries()) {
+            if (entry.variant() == null) {
                 continue;
             }
 
-            List<String> cardNames = stored.getCardCombinations().get(i);
-            String comboDescription = i < descriptions.size() ? descriptions.get(i) : "";
-            String comboLocation = i < locations.size() ? locations.get(i) : stored.getLocation();
+            List<String> cardNames = entry.cardNames();
+            String comboDescription = entry.description();
+            String comboLocation = entry.location();
 
             if (!normalize(comboLocation).equals(normalize(location))) {
                 continue;
@@ -261,7 +251,7 @@ public void updateCombos(CustomUserDetails user) {
                 continue;
             }
 
-            return Optional.of(toDetailViewModel(variants.get(i), location));
+            return Optional.of(toDetailViewModel(entry.variant(), location));
         }
 
         return Optional.empty();
